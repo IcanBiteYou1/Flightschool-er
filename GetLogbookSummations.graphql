@@ -1,0 +1,8 @@
+query GetLogbookSummations {
+  myFlightLogger {
+    logbookSummations {
+      landingsDay
+      landingsNight
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "301501376615",
+    "project_id": "flightschool-er",
+    "storage_bucket": "flightschool-er.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:301501376615:android:e366650a868ed713960cc2",
+        "android_client_info": {
+          "package_name": "com.example.flightlogger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3AF2vlXZgsVWEhyCw3aM652YHY-aSCdQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

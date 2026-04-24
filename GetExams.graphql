@@ -1,0 +1,16 @@
+query GetExams($from: DateTime, $to: DateTime, $after: String) {
+  exams(all: false, from: $from, to: $to, first: 100, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      booking {
+        id
+        classroom {
+          name
+        }
+      }
+    }
+  }
+}

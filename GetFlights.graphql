@@ -1,0 +1,45 @@
+query GetFlights(
+  $from: DateTime,
+  $to: DateTime,
+  $after: String,
+  $all: Boolean = true
+) {
+  flights(
+    from: $from,
+    to: $to,
+    after: $after,
+    all: $all
+  ) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+
+    nodes {
+      id
+      takeoff
+      landing
+      offBlock
+      onBlock
+      localSeconds
+      daySeconds
+      nightSeconds
+      ifSeconds
+      vfrSeconds
+      crossCountrySeconds
+      pilotFlyingSeconds
+      pilotMonitoringSeconds
+      flightType
+      aircraft { callSign }
+      departureAirport { name }
+      arrivalAirport { name }
+      landings {
+        id
+        isArrival
+        landingType
+        landingTypeCount
+        nightLanding
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+query GetBookings($from: DateTime, $to: DateTime, $after: String) {
+  bookings(all: false, from: $from, to: $to, first: 100, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      __typename
+
+      ... on Booking {
+        id
+        startsAt
+        endsAt
+        comment
+      }
+
+      ... on SingleStudentBooking {
+        instructor { callSign }
+        student { callSign }
+        aircraft { callSign }
+      }
+
+      ... on MultiStudentBooking {
+        instructor { callSign }
+        students { callSign }
+        aircraft { callSign }
+      }
+
+      ... on ClassTheoryBooking {
+        instructor { callSign }
+        subject
+        classroom { name }
+        students { callSign }
+        theoryCourse { name }
+      }
+
+      ... on ProgressTestBooking {
+        instructor { callSign }
+        subject
+        classroom { name }
+        students { callSign }
+      }
+
+      ... on TheoryReleaseBooking {
+        instructor { callSign }
+        students { callSign }
+        subject
+        theoryCourse { name }
+        classroom { name }
+      }
+
+      ... on TypeQuestionnaireBooking {
+        instructor { callSign }
+        students { callSign }
+      }
+
+      ... on ExamBooking {
+        students { callSign }
+      }
+
+      ... on ExtraTheoryBooking {
+        instructor { callSign }
+      }
+
+      ... on OperationBooking {
+        crew { callSign }
+        customer { name }
+      }
+
+      ... on RentalBooking {
+        aircraft { callSign }
+      }
+
+      ... on MaintenanceBooking {
+        aircraft { callSign }
+      }
+
+      ... on MeetingBooking {
+        classroom { name }
+      }
+    }
+  }
+}
